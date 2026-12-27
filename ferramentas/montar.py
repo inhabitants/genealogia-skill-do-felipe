@@ -23,7 +23,10 @@ HOJE = datetime.date.today().year
 VIVO = 110
 INF = float("inf")
 QUANDO = ("antes", "depois")
-CRIACAO = ("adocao", "criacao")
+CRIACAO = ("adocao", "registro", "socioafetiva", "criacao")
+VIA = ("mar", "terra", "ar")
+TIPOS_FATO = ("nascimento", "batismo", "casamento", "morte", "navio", "mudanca", "casa", "terra", "trabalho",
+              "estudo", "guerra", "justica", "liberdade", "papel")
 TIPOS = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", ".gif": "gif"}
 
 
@@ -95,6 +98,10 @@ def conferir(d):
         for alvo in [p.get("nasc") or {}, p.get("morte") or {}, *p.get("fatos", [])]:
             if alvo.get("lugar") and alvo["lugar"] not in lugares:
                 erros.append(f"{n}: lugar desconhecido '{alvo['lugar']}'")
+            if alvo.get("via") and alvo["via"] not in VIA:
+                erros.append(f"{n}: 'via' é {', '.join(VIA)}. Veio '{alvo['via']}'")
+            if alvo.get("tipo") and alvo["tipo"] not in TIPOS_FATO:
+                erros.append(f"{n}: tipo de fato desconhecido '{alvo['tipo']}'. Use {', '.join(TIPOS_FATO)}, ou deixe sem")
             for x in alvo.get("docs", []):
                 if x not in docs:
                     erros.append(f"{n}: documento desconhecido '{x}'")
@@ -120,7 +127,8 @@ def conferir(d):
             if isinstance(nasc, int) and isinstance(gn, int):
                 (n0, n1), (g0, g1) = faixa(p, "nasc"), faixa(g, "nasc")
                 if n1 - g0 < 12 or n0 - g1 > (55 if q == "mae" else 80):
-                    avisos.append(f"{n}: {q} ({g['nome']}) teria {nasc - gn} anos no nascimento")
+                    avisos.append(f"{n}: {q} ({g['nome']}) teria {nasc - gn} anos no nascimento"
+                                  + (". Avó ou tia registrada como mãe? Veja referencias/11-adocao-e-nome-trocado.md" if q == "mae" and nasc - gn > 45 else ""))
             gm = ano(g, "morte")
             if isinstance(nasc, int) and isinstance(gm, int) and faixa(p, "nasc")[0] > faixa(g, "morte")[1] + (1 if q == "pai" else 0):
                 avisos.append(f"{n}: nasceu em {nasc}, depois da morte de {g['nome']} ({gm})")
@@ -129,11 +137,19 @@ def conferir(d):
                 erros.append(f"{n}: quem criou desconhecido '{c.get('id')}'")
             elif c["id"] in (p.get("pai"), p.get("mae")):
                 erros.append(f"{n}: {por[c['id']]['nome']} está em 'criacao' e também como pai ou mãe. Escolha um")
+            elif isinstance(nasc, int) and isinstance(ano(por[c["id"]], "nasc"), int) and faixa(por[c["id"]], "nasc")[0] > faixa(p, "nasc")[1]:
+                avisos.append(f"{n}: {por[c['id']]['nome']}, em 'criacao', nasceu depois")
             if c.get("tipo") not in CRIACAO:
                 erros.append(f"{n}: em 'criacao', diga o tipo ({', '.join(CRIACAO)})")
             for x in c.get("docs", []):
                 if x not in docs:
                     erros.append(f"{n}, criacao: documento desconhecido '{x}'")
+            if c.get("nivel") and c["nivel"] not in NIVEIS:
+                erros.append(f"{n}, criacao: nível desconhecido '{c['nivel']}'")
+            if c.get("nivel") == "provado" and not c.get("docs"):
+                erros.append(f"{n}, criacao: 'provado' sem nenhum documento. Cite o papel ou baixe o nível")
+            if c.get("nivel") in ("provavel", "familia", "pista") and not c.get("falta"):
+                avisos.append(f"{n}, criacao: diga em 'falta' que papel resolveria a dúvida")
     sobe = {p.get("id"): [p.get("pai"), p.get("mae"), *(c.get("id") for c in p.get("criacao", []))] for p in pessoas}
     for p in pessoas:  # ninguém pode ser antepassado de si mesmo
         fila, visto = list(sobe[p.get("id")]), set()
@@ -193,7 +209,7 @@ def proteger(d, compartilhar):
         for x in [k for k in p if k not in ("id", "nome", "sexo", "vivo", "pai", "mae", "ligacao_pai", "ligacao_mae", "conjuges", "criacao")]:
             del p[x]
         if p.get("criacao"):
-            p["criacao"] = [{k: c[k] for k in ("id", "tipo") if k in c} for c in p["criacao"]]
+            p["criacao"] = [{k: c[k] for k in ("id", "tipo", "nivel") if k in c} for c in p["criacao"]]
         for q in ("ligacao_pai", "ligacao_mae"):
             if q in p:
                 p[q] = {"nivel": p[q].get("nivel", "certo")}
@@ -260,10 +276,11 @@ def embutir(d, pasta):
 
 def montar(d):
     modelo = (AQUI / "modelo" / "modelo.html").read_text(encoding="utf-8")
-    geo = (AQUI / "modelo" / "geo.js").read_text(encoding="utf-8")
+    geo, icones, rotas = ((AQUI / "modelo" / f).read_text(encoding="utf-8") for f in ("geo.js", "icones.js", "rotas.js"))
     j = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
-    partes = {"__TITULO__": html.escape(d.get("titulo") or "Nossa família"), "__GEO__": geo, "__DADOS__": j}
-    return re.sub("__(?:TITULO|GEO|DADOS)__", lambda m: partes[m[0]], modelo)
+    partes = {"__TITULO__": html.escape(d.get("titulo") or "Nossa família"), "__GEO__": geo, "__ICONES__": icones,
+              "__ROTAS__": rotas, "__DADOS__": j}
+    return re.sub("__(?:TITULO|GEO|ICONES|ROTAS|DADOS)__", lambda m: partes[m[0]], modelo)
 
 
 def main():

@@ -143,6 +143,91 @@ class Criacao(unittest.TestCase):
         e = montar.conferir(com(luzia={"criacao": [{"id": "damiana", "tipo": "criacao"}]}))[0]
         self.assertTrue(any("si mesm" in x for x in e))
 
+    def test_hipotese_de_filho_pela_lei_tem_nota(self):
+        def ve(**c):
+            return montar.conferir(com(luzia={"criacao": [{"id": "assunta", **c}]}))
+        self.assertFalse([x for x in ve(tipo="registro", nivel="pista", falta="o batismo")[0] if "Luzia" in x])
+        self.assertTrue(any("falta" in x and "Luzia" in x for x in ve(tipo="registro", nivel="pista")[1]))
+        self.assertTrue(any("sem nenhum documento" in x for x in ve(tipo="adocao", nivel="provado")[0]))
+        self.assertTrue(any("nível desconhecido" in x for x in ve(tipo="adocao", nivel="talvez")[0]))
+        self.assertTrue(any("nasceu depois" in x for x in ve(tipo="adocao")[1]))
+
+    def test_mae_velha_demais_lembra_de_quem_registra_neto(self):
+        a = montar.conferir(com(firmino={"nasc": {"ano": 1930}}))[1]
+        self.assertTrue(any("registrada como mãe" in x for x in a))
+
+    def test_a_pagina_conhece_todos_os_tipos(self):
+        laco = re.search(r"const LACO=\{.*", (RAIZ / "modelo" / "modelo.html").read_text(encoding="utf-8"))[0]
+        for x in montar.CRIACAO:
+            self.assertRegex(laco, r"[{,]" + x + r":\{m:")
+
+
+def terra():
+    """O contorno do mapa da página, em polígonos de (longitude, latitude)."""
+    geo = (RAIZ / "modelo" / "geo.js").read_text(encoding="utf-8")
+    passo = float(re.search(r"\bpasso:\s*([\d.]+)", geo)[1])
+    contornos = re.search(r"\bterra:\s*'([^']+)'", geo)[1].split(" ")
+    v = {c: i for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")}
+    sai = []
+    for s in contornos:
+        n, u, k = [], 0, 0
+        for c in s:
+            u |= (v[c] & 31) << k
+            k += 5
+            if not v[c] & 32:
+                n.append(-((u + 1) >> 1) if u & 1 else u >> 1)
+                u = k = 0
+        x = y = 0
+        pol = []
+        for a, b in zip(n[::2], n[1::2]):
+            x, y = x + a, y + b
+            pol.append((x * passo, y * passo))
+        xs, ys = [q[0] for q in pol], [q[1] for q in pol]
+        sai.append((min(xs), max(xs), min(ys), max(ys), pol))
+    return sai
+
+
+class Mapa(unittest.TestCase):
+    js = (RAIZ / "modelo" / "rotas.js").read_text(encoding="utf-8")
+    ESTREITO = {"portsaid suez", "suez golfosuez", "colon panama", "magalhaes3 magalhaes2", "magalhaes2 magalhaes1",
+                "dardanelos marmara", "istambul bosforo", "mandeb aden", "vermelho3 mandeb"}
+
+    def test_navio_nao_atravessa_continente(self):
+        mar = {n: (float(x), float(y)) for n, x, y in re.findall(r"(\w+):\[(-?[\d.]+),(-?[\d.]+)", self.js.split("const LINHAS_DO_MAR")[0])}
+        linhas = re.search(r"LINHAS_DO_MAR=`([^`]+)`", self.js)[1]
+        pares = {p for l in re.split(r"[|\n]", linhas) for p in zip(l.split(), l.split()[1:])}
+        self.assertEqual({n for p in pares for n in p}, set(mar))
+        chao = terra()
+
+        def em_terra(x, y):
+            dentro = False
+            for x0, x1, y0, y1, pol in chao:
+                if x0 <= x <= x1 and y0 <= y <= y1:
+                    for (p, q), (r, s) in zip(pol, pol[-1:] + pol[:-1]):
+                        if (q > y) != (s > y) and x < (r - p) * (y - q) / (s - q) + p:
+                            dentro = not dentro
+            return dentro
+        self.assertTrue(em_terra(-47.9, -15.8))
+        self.assertFalse(em_terra(-30, 0))
+        for a, b in pares:
+            if f"{a} {b}" in self.ESTREITO:
+                continue
+            (x0, y0), (x1, y1) = mar[a], mar[b]
+            km = 111 * (((x1 - x0) * .8) ** 2 + (y1 - y0) ** 2) ** .5
+            n = max(4, int(km / 25))
+            seco = sum(em_terra(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(1, n)) * km / n
+            self.assertLess(seco, 80, f"de {a} a {b}, {seco:.0f} km por cima da terra")
+
+    def test_via_e_tipo_errados(self):
+        e = montar.conferir(com(luzia={"fatos": [{"ano": 1880, "texto": "x", "via": "trem", "tipo": "festa"}]}))[0]
+        self.assertTrue(any("trem" in x for x in e))
+        self.assertTrue(any("festa" in x for x in e))
+
+    def test_todo_tipo_de_fato_tem_icone(self):
+        js = (RAIZ / "modelo" / "icones.js").read_text(encoding="utf-8")
+        for x in montar.TIPOS_FATO:
+            self.assertRegex(js, r"(?m)(^|[\s{,])" + x + r":\s*['`\"]", f"falta o ícone de {x}")
+
 
 class Ferramentas(unittest.TestCase):
     def roda(self, script, *args):
@@ -188,7 +273,8 @@ class Montagem(unittest.TestCase):
         montar.proteger(d, False)
         h = montar.montar(d)
         self.assertNotIn("__DADOS__", h)
-        self.assertNotIn("__GEO__", h)
+        for m in ("__GEO__", "__ICONES__", "__ROTAS__"):
+            self.assertNotIn(m, h)
         self.assertIn("Montalume", h)
         self.assertGreater(len(h), 150000)
 

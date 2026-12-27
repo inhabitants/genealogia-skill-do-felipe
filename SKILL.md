@@ -23,7 +23,7 @@ Pule o que ela já respondeu. "Não sei" é resposta. Depois siga [a entrevista]
 
 **Já dá para pesquisar** quando houver uma pessoa falecida com data aproximada e cidade. Se ninguém souber nenhuma, prepare a mensagem para o parente mais velho e espere.
 
-Na segunda ou terceira troca, explique o FamilySearch: conta grátis em [familysearch.org/pt](https://www.familysearch.org/pt/), que ela mesma cria e em que ela mesma entra. Leia antes [como usar com a pessoa](referencias/02-familysearch.md).
+Na segunda ou terceira troca, explique o FamilySearch: conta grátis em [familysearch.org/pt](https://www.familysearch.org/pt/), que ela mesma cria e em que ela mesma entra. Leia antes [como usar com a pessoa](referencias/02-familysearch.md). Se ela está no computador, ofereça já o que mais adianta: você pesquisar no navegador dela, com a extensão Claude no Chrome ou com o BrowserOS neo ([como ligar](referencias/12-navegador.md)).
 
 ## 2. Pesquise
 
@@ -42,9 +42,10 @@ Trabalhe até a fila acabar, sem pedir licença a cada passo. Pare quando o site
 | Leia | Quando |
 |---|---|
 | [Fontes do Brasil](referencias/05-fontes-brasil.md) | antes da primeira busca |
+| [Pesquisar pelo navegador](referencias/12-navegador.md) | antes de abrir qualquer site com a conta da pessoa |
 | [Imigrantes](referencias/06-imigrantes.md) | alguém veio de fora, ou foi para fora |
 | [Escravidão e povos indígenas](referencias/07-escravidao-e-indigenas.md) | a linha chega a pessoas escravizadas, a senhores ou a indígenas |
-| [Adoção, roda e nome trocado](referencias/11-adocao-e-nome-trocado.md) | alguém foi adotado, criado por outra família, deixado na roda, ou aparece com dois nomes |
+| [Filho pela lei, adoção, roda e nome trocado](referencias/11-adocao-e-nome-trocado.md) | alguém foi adotado, registrado por quem não era o pai ou a mãe, criado por outra família, deixado na roda, ou aparece com dois nomes |
 | [Ler documento antigo](referencias/08-ler-documentos.md) | chegou foto, certidão ou letra antiga |
 
 **Vários ramos ao mesmo tempo?** Se você pode lançar agentes, dê a cada um um ramo ou um livro diferente. Um site recebe um agente por vez. Quem coordena abre a imagem de tudo que muda a árvore e é o único que escreve nos arquivos.
@@ -66,6 +67,7 @@ A nota é do **passo de filho para pai ou mãe**, não da pessoa. Detalhes e arm
 - **"Não achei" precisa de controle**: a mesma busca tem de encontrar um nome que você sabe que está ali. Se nem ele aparece, a busca não funciona e você não aprendeu nada.
 - **Antes de marcar provado, tente derrubar.** Quem mais poderia ser?
 - Pai que o papel não cita fica em branco.
+- **A idade ou a data não fecha? Pode ser filho pela lei, e não de sangue**: adotado, registrado pela avó, filho do marido da mãe só no papel. Ponha essa hipótese ao lado da outra, cada uma com a sua nota. As duas famílias sobem na árvore ([como testar](referencias/11-adocao-e-nome-trocado.md)).
 
 ## 4. Monte a página
 

@@ -113,5 +113,6 @@ Pegue um ramo parado e passe por cada linha. Marque **feito**, **falhou** (erro 
 77. Ação de retificação de registro: a sentença diz o nome certo de cada um, e o processo guarda as certidões. Veja em [fontes](05-fontes-brasil.md).
 78. O índice deu o número do ato? Abra uma página qualquer do livro, leia o número dela e conte quantas faltam. Duas ou três tentativas costumam bastar.
 79. Dois nomes para o mesmo homem: siga a mulher e o primeiro filho. O caminho está em [adoção e nome trocado](11-adocao-e-nome-trocado.md).
+80. Mãe com mais de 45 anos no parto, ou registro feito anos depois: procure as filhas dela que tinham idade para ser a mãe. Pode ser a avó que registrou o neto ([filho pela lei](11-adocao-e-nome-trocado.md)).
 
 Descobriu outro caminho? Entra aqui, com o próximo número.

@@ -110,7 +110,7 @@ Quem teve farda, batina ou cargo deixou papel fora da igreja.
 
 [Colégio Brasileiro de Genealogia](https://cbg.org.br), com a melhor [lista de links](https://cbg.org.br/links-uteis) que se achou, incluindo cemitérios de dezenas de cidades. [ASBRAP](https://www.asbrap.org.br), associação e revista. [Projeto Compartilhar](http://www.projetocompartilhar.org/), inventários e testamentos transcritos de São Paulo e Minas. [IHGB](https://www.ihgb.org.br), revista desde 1839.
 
-MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Boa parte é cópia do índice de outro site: trate como pista.
+MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Boa parte é cópia do índice de outro site: trate como pista. Os termos do MyHeritage proíbem IA de entrar na conta, e os da Ancestry limitam ao uso humano: ali quem busca é a pessoa ([em que site pode](12-navegador.md)).
 
 ## Achar fonte nova
 

@@ -12,7 +12,7 @@ Começa me fazendo as 3 perguntas.
 
 Ele pergunta, você responde do jeito que lembrar. Vale "acho que era do interior de Minas". Vale foto de certidão.
 
-![Árvore radial de uma família inventada. Linha cheia é parentesco provado; tracejada é dúvida](docs/arvore.png)
+![Árvore radial de uma família inventada. Linha cheia é parentesco provado; tracejada é dúvida; dupla é filho pela lei, não de sangue](docs/arvore.png)
 
 *Família inventada, só para mostrar como fica.*
 
@@ -35,13 +35,13 @@ A pessoa que mandou o link quer pesquisar a **própria família**. Não resuma o
 
 Uma página interativa, em um arquivo só, que abre no celular e no computador sem internet:
 
-- **Árvore** radial, sem limite de gerações. Toque em alguém e veja a linha do tempo, os papéis e por que se acredita naquele parentesco.
-- **Mapa** desenhado à mão, com o caminho de cada antepassado, e uma barra de ano para ver a família se espalhar.
+- **Árvore** radial, sem limite de gerações. Toque em alguém e veja a linha do tempo, os papéis e por que se acredita naquele parentesco. Quem foi adotado ou registrado por outra família tem as duas.
+- **Mapa** desenhado à mão, com o caminho de cada antepassado e uma barra de ano para ver a família se espalhar. Viagem antiga entre continentes vai pelo mar, por uma rota possível.
 - **Linhas** da vida, que se juntam onde nasce cada filho.
 - **Livro** da família, com imagem em toda página, pronto para imprimir em PDF.
 - **Em aberto**: tudo o que ainda é dúvida, com o papel que resolveria cada uma.
 
-![Mapa em estilo antigo, com os caminhos da família entre a Europa e o Brasil](docs/mapa.png)
+![Mapa em estilo antigo, com os caminhos da família pelo mar, entre a Europa e o Brasil](docs/mapa.png)
 
 ## Onde usar
 
@@ -61,6 +61,13 @@ Depois é só dizer "vamos fazer a árvore da minha família".
 ## FamilySearch
 
 É a maior coleção gratuita de registros de igreja e cartório do Brasil. Crie a sua conta em [familysearch.org/pt](https://www.familysearch.org/pt/). A senha é sua: nunca mande na conversa. O Claude explica como usar a conta junto com ele, e os limites que o site impõe, em [referencias/02-familysearch.md](referencias/02-familysearch.md).
+
+No computador, a pesquisa anda muito mais se o Claude puder usar um navegador em que você já entrou na conta. Há dois jeitos:
+
+- **[Claude no Chrome](https://claude.com/chrome)**, a extensão oficial, para quem tem plano pago do Claude;
+- **[BrowserOS neo](https://www.browseros.com/)**, um navegador gratuito e de código aberto, que também funciona com outras IAs.
+
+Você vê tudo o que ele abre. O passo a passo está em [referencias/12-navegador.md](referencias/12-navegador.md).
 
 ## Cuidados
 
