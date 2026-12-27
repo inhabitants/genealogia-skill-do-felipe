@@ -66,14 +66,17 @@ function peloMar(a,b,ano){
   if(!fim)return guardaMar[k]=null;
   const c=[];for(let n=fim;n;n=de[n])c.unshift(n);
   return guardaMar[k]={pontos:c.map(n=>MAR[n]),portos:[MAR[c[0]][2],MAR[c[c.length-1]][2]],km:melhor}}
-/* Como a pessoa foi? O campo "via" do fato decide. Sem ele: embarcou ou desembarcou, foi de navio. Mudou de continente antes de 1960, também. */
+/* Como a pessoa foi? O campo "via" do fato decide. Sem ele: embarcou ou desembarcou, foi de navio. Mudou de continente antes de 1960, também.
+   Casar ou morrer num lugar não diz quando a pessoa chegou: aí vale o meio do caminho entre o fato de antes e este. */
 function como(de,para){
   if(para.via)return para.via;
   const saiu=/(^|[^s])embarc/.test(limpa(de.texto))||de.tipo==='navio',veio=/desembarc/.test(limpa(para.texto)),a=de.l,b=para.l,longe=KM([a.lon,a.lat],[b.lon,b.lat]);
   if(longe>150&&(saiu||veio))return'mar';
   const ca=continente(a.lon,a.lat),cb=continente(b.lon,b.lat);
   if(ca===cb||longe<700||[ca,cb].sort().join()==='Europa,Ásia'&&Math.min(a.lat,b.lat)>45)return'terra';
-  const ano=para.ano>0&&para.ano<9000?para.ano:de.ano;return!ano||ano<1960?'mar':'ar'}
+  let ano=para.ano>0&&para.ano<9000?para.ano:de.ano;
+  if(de.ano>0&&ano>de.ano&&!/\b(cheg|mud[ao]|migr|emigr|imigr|viaj|volt|vem\b|veio\b|vai\b|parte\b)/.test(limpa(para.texto).replace(/por volta/g,'')))ano=(de.ano+ano)/2;
+  return!ano||ano<1960?'mar':'ar'}
 /* curva suave que passa por todos os pontos */
 const curva=q=>{const o=[];for(let i=0;i<q.length-1;i++){const p0=q[i-1]||q[i],p1=q[i],p2=q[i+1],p3=q[i+2]||p2,h=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||1,d=h(p1,p2),m1=[0,1].map(z=>(p2[z]-p0[z])/(h(p0,p1)+d)*d*.6),m2=[0,1].map(z=>(p3[z]-p1[z])/(d+h(p2,p3))*d*.6);
   for(let j=0;j<12;j++){const u=j/12,u2=u*u,u3=u2*u;o.push([0,1].map(z=>(2*u3-3*u2+1)*p1[z]+(u3-2*u2+u)*m1[z]+(3*u2-2*u3)*p2[z]+(u3-u2)*m2[z]))}}o.push(q[q.length-1]);return o};

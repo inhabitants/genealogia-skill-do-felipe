@@ -4,6 +4,7 @@ import copy
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -217,6 +218,19 @@ class Mapa(unittest.TestCase):
             n = max(4, int(km / 25))
             seco = sum(em_terra(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(1, n)) * km / n
             self.assertLess(seco, 80, f"de {a} a {b}, {seco:.0f} km por cima da terra")
+
+    @unittest.skipUnless(shutil.which("node"), "precisa do Node para rodar o JavaScript da página")
+    def test_navio_ou_aviao(self):
+        def como(ano0, ano1, texto):
+            fato = lambda ano, t, lon, lat: {"ano": ano, "texto": t, "l": {"lon": lon, "lat": lat}}
+            conta = f"como({json.dumps(fato(ano0, 'Casa.', -8.4, 41.5))},{json.dumps(fato(ano1, texto, -46.3, -23.9))})"
+            limpa = "const limpa=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();"
+            return subprocess.run(["node", "-"], input=f"{limpa}\n{self.js}\nconsole.log({conta})", capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        self.assertEqual(como(1890, 1905, "Nasce o filho."), "mar")
+        self.assertEqual(como(1921, 1979, "Morre em maio."), "mar")
+        self.assertEqual(como(1921, 1979, "Morre por volta de 1979."), "mar")
+        self.assertEqual(como(1921, 1979, "Muda para Santos."), "ar")
+        self.assertEqual(como(1970, 1979, "Morre em maio."), "ar")
 
     def test_via_e_tipo_errados(self):
         e = montar.conferir(com(luzia={"fatos": [{"ano": 1880, "texto": "x", "via": "trem", "tipo": "festa"}]}))[0]

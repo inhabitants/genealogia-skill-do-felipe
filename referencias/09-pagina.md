@@ -85,6 +85,7 @@ O caminho de cada um sai da ordem dos fatos com lugar. A página supõe o meio d
 
 - mudou de continente antes de 1960, ou o texto diz "embarca" ou "desembarca": vai **pelo mar**, em tracejado, contornando a costa de porto em porto;
 - mudou de continente de 1960 em diante: vai de avião, em linha fina;
+- casar ou morrer num lugar não diz quando a pessoa chegou. Quem casou em Portugal em 1921 e morreu em Santos em 1979 pode ter vindo em qualquer ano entre os dois, e a página usa o do meio;
 - o resto vai por terra, em pontinhos.
 
 A rota no mar é **suposta**, e a página diz isso. Ela liga o porto mais perto da saída ao mais perto da chegada pelos caminhos mais usados, e respeita os canais: antes de 1869 ninguém passa por Suez, nem pelo Panamá antes de 1914. Sabe mais do que isso? Ponha os portos de verdade como fatos ("Embarca em Gênova.", "Desembarca em Santos."), que a rota passa por eles. A suposição errou? Corrija com `via` no fato da chegada. O nome do navio e as escalas, só com a lista de bordo.
