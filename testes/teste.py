@@ -162,6 +162,23 @@ class Criacao(unittest.TestCase):
         for x in montar.CRIACAO:
             self.assertRegex(laco, r"[{,]" + x + r":\{m:")
 
+    @unittest.skipUnless(shutil.which("node"), "precisa do Node para rodar o JavaScript da página")
+    def test_pais_de_quem_adotou_ficam_do_lado_certo(self):
+        h = (RAIZ / "modelo" / "modelo.html").read_text(encoding="utf-8")
+        js = [re.search(x, h)[0] for x in (r"FORCA=\{.*", r"const ligacao=.*", r"const LACO=.*", r"const AVO=.*",
+                                           r"function sobe\([\s\S]*?\n  return n\}", r"function parentesco\([\s\S]*?slice\(1\)\}")]
+        gente = [{"id": "eu", "sexo": "F", "pai": "a", "mae": "b", "criacao": [{"id": "novo", "tipo": "adocao"}, {"id": "nova", "tipo": "adocao"}]},
+                 {"id": "a", "sexo": "M"}, {"id": "b", "sexo": "F"},
+                 {"id": "novo", "sexo": "M", "pai": "n1", "mae": "n2"}, {"id": "nova", "sexo": "F", "pai": "n3", "mae": "n4"},
+                 *({"id": f"n{i}", "sexo": "MF"[i % 2 == 0]} for i in range(1, 5))]
+        conta = "const S={};(function f(n){S[n.p.id]=parentesco(n);n.sobe.forEach(f)})(sobe('eu'));console.log(JSON.stringify(S))"
+        r = subprocess.run(["node", "-"], input="\n".join([f"const P=new Map({json.dumps(gente)}.map(p=>[p.id,p]));", "const " + js[0], *js[1:], conta]),
+                           capture_output=True, text=True, encoding="utf-8")
+        s = json.loads(r.stdout or "{}")
+        self.assertEqual([s.get(f"n{i}") for i in range(1, 5)],
+                         ["Avô, pelo lado do pai, por adoção", "Avó, pelo lado do pai, por adoção",
+                          "Avô, pelo lado da mãe, por adoção", "Avó, pelo lado da mãe, por adoção"], r.stderr)
+
 
 def terra():
     """O contorno do mapa da página, em polígonos de (longitude, latitude)."""

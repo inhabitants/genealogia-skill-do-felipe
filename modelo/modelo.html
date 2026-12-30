@@ -282,7 +282,7 @@ function sobe(id,g=0,ramo=-1,via=null,fraco=null,visto=[],ca={}){
     const l=ligacao(p,q),r=g===0?i*2:g===1&&ramo>=0?ramo+i:ramo;
     const c=sobe(p[q],g+1,r,{...l,q,filho:p},pior(l,P.get(p[q])),[...visto,id],{...ca,lado:ca.lado||q,sangue:ca.sangue||trocado(q)});if(c)n.sobe.push(c)}
   for(const x of p.criacao||[]){if(!P.has(x.id))continue;const l={nivel:'certo',...x},q=P.get(x.id);
-    const c=sobe(x.id,g+1,ramo,{...l,q:'criacao',filho:p},pior(l,q),[...visto,id],{...ca,laco:ca.laco||x.tipo});if(c)n.sobe.push(c)}
+    const c=sobe(x.id,g+1,ramo,{...l,q:'criacao',filho:p},pior(l,q),[...visto,id],{...ca,lado:ca.lado||(q.sexo==='F'?'mae':'pai'),laco:ca.laco||x.tipo});if(c)n.sobe.push(c)}
   return n}
 const RAIZ=sobe(D.raiz),TODOS=[];(function f(n){TODOS.push(n);n.sobe.forEach(f)})(RAIZ);
 const corDe=n=>!n||n.ramo<0?COR.tinta:tinta[Math.min(3,n.ramo)];
